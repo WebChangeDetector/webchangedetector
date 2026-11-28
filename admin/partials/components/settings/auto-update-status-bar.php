@@ -53,6 +53,7 @@ $status_title         = '';
 $status_message       = '';
 $next_check_time      = '';
 $next_check_date      = '';
+$next_check_hint      = '';
 $next_check_timestamp = 0;
 
 if ( $auto_update_checks_enabled && $selected_urls_count > 0 ) {
@@ -65,16 +66,23 @@ if ( $auto_update_checks_enabled && $selected_urls_count > 0 ) {
 		$next_check_time = __( 'Running now...', 'webchangedetector' );
 	} elseif ( $next_auto_update ) {
 		// Auto-updates scheduled.
-		$status_class   = 'wcd-status-scheduled';
-		$status_icon    = 'clock';
-		$status_title   = __( 'Auto-Update Checks', 'webchangedetector' );
-		$status_message = __( 'Next check in', 'webchangedetector' );
+		$status_class = 'wcd-status-scheduled';
+		$status_icon  = 'clock';
+		$status_title = __( 'Auto-Update Checks', 'webchangedetector' );
 
-		// Calculate time until next run.
-		// Use time() instead of current_time('timestamp') to avoid discouraged usage and get the current Unix timestamp.
-		$time_until           = human_time_diff( time(), $next_auto_update );
-		$next_check_time      = $time_until;
-		$next_check_timestamp = $next_auto_update;
+		if ( $next_auto_update <= time() ) {
+			// The scheduled cron time is in the past, so WP-Cron has not run it yet. No countdown:
+			// human_time_diff() is absolute and would read "in 1 month". The run gate re-checks
+			// weekday and window when cron fires, so promise nothing beyond that.
+			$status_message  = __( 'Next check', 'webchangedetector' );
+			$next_check_time = __( 'Overdue', 'webchangedetector' );
+			$next_check_hint = __( 'Starts with the next WP-Cron run inside your active days and time window.', 'webchangedetector' );
+		} else {
+			// Use time() instead of current_time('timestamp') to avoid discouraged usage and get the current Unix timestamp.
+			$status_message       = __( 'Next check in', 'webchangedetector' );
+			$next_check_time      = human_time_diff( time(), $next_auto_update );
+			$next_check_timestamp = $next_auto_update;
+		}
 	} else {
 		// Check if auto-updates were checked recently (within last 24 hours).
 		$last_check_time = get_option( 'wcd_last_auto_update_check_time' );
@@ -142,6 +150,9 @@ if ( $auto_update_checks_enabled && $selected_urls_count > 0 ) {
 			<div class="wcd-status-value"><?php echo esc_html( $next_check_time ); ?></div>
 			<?php if ( $next_check_timestamp ) : ?>
 				<div class="wcd-status-date wcd-local-date" data-date="<?php echo esc_attr( $next_check_timestamp ); ?>"></div>
+			<?php endif; ?>
+			<?php if ( $next_check_hint ) : ?>
+				<div class="wcd-status-date"><?php echo esc_html( $next_check_hint ); ?></div>
 			<?php endif; ?>
 		</div>
 		<?php if ( $auto_update_checks_enabled && $selected_urls_count > 0 ) : ?>
