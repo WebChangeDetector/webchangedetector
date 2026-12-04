@@ -2898,6 +2898,18 @@ msgstr ""
 msgid "Next check in"
 msgstr ""
 
+#: admin/partials/components/settings/auto-update-status-bar.php:77
+msgid "Next check"
+msgstr ""
+
+#: admin/partials/components/settings/auto-update-status-bar.php:78
+msgid "Overdue"
+msgstr ""
+
+#: admin/partials/components/settings/auto-update-status-bar.php:79
+msgid "Starts with the next WP-Cron run inside your active days and time window."
+msgstr ""
+
 #: admin/partials/components/settings/auto-update-status-bar.php:87
 msgid "Last check"
 msgstr ""
