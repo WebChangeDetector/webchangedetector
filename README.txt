@@ -222,6 +222,9 @@ In addition to layout, the browser console log is checked for errors.
 7. AI rules: train AI to ignore regions of a check in future runs to eliminate false-positive alarms.
 
 == Changelog ==
+= 4.6.3 =
+* Fix: When an Auto Update Check is overdue because WP-Cron has not run it yet, the Auto Update Checks status card now shows "Next check: Overdue" with a short hint, instead of a wrong countdown such as "Next check in 1 month". Upcoming checks show the countdown as before
+
 = 4.6.2 =
 * Improvement: The screenshot delay in the group settings can now be set up to 180 seconds (before 60). Minimum and default stay at 10 seconds
 
@@ -557,6 +560,9 @@ In addition to layout, the browser console log is checked for errors.
 * Launch Stable Version
 
 == Upgrade Notice ==
+
+= 4.6.3 =
+The Auto Update Checks status card now shows an overdue check as "Overdue" instead of a wrong countdown.
 
 = 4.6.2 =
 The screenshot delay can now be set up to 180 seconds.
